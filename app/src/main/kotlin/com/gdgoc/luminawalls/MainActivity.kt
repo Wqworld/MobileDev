@@ -18,6 +18,8 @@ import androidx.compose.ui.Modifier
  */
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
+        // TODO: [Session 1] Pasang installSplashScreen() resmi Android di bawah sini sebelum super.onCreate():
+
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {

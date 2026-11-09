@@ -147,10 +147,10 @@ private fun PersonalizationStep(
 
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.SpaceBetween,
+        verticalArrangement = Arrangement.Center,
         modifier = Modifier
             .fillMaxSize()
-            .padding(horizontal = 24.dp, vertical = 20.dp),
+            .padding(24.dp),
     ) {
 
         // TODO: [Session 2] Tulis SetupHeader pemilihan tema di bawah sini:
