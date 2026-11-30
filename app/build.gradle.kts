@@ -62,7 +62,7 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
 
     // TODO: [Session 1] Tambahkan dependensi SplashScreen resmi Android di bawah sini:
-
+    implementation(libs.androidx.core.splashscreen)
 
 
     // TODO: [Session 3] Tambahkan DataStore Preferences untuk simpan setelan tema di bawah sini:
