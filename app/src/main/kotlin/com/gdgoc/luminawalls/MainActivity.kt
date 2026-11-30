@@ -15,7 +15,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
-
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import com.gdgoc.luminawalls.ui.LuminaMainApp
 
 /**
  * Entry point utama aplikasi LuminaWalls.
@@ -29,18 +30,18 @@ class MainActivity : ComponentActivity() {
         setContent {
 
             // TODO: [Session 2] Hapus Greeting(), ganti dengan gerbang state isSetupCompleted (SetupScreen vs HomeScreen) di bawah sini:
+            LuminaMainApp()
 
 
-
-            Surface(
-                modifier = Modifier.fillMaxSize(),
-                color = MaterialTheme.colorScheme.background
-            ) {
-                Column {
-                    Greeting("Waqqir")
-                    Greeting("Waqqir")
-                }
-            }
+//            Surface(
+//                modifier = Modifier.fillMaxSize(),
+//                color = MaterialTheme.colorScheme.background
+//            ) {
+//                Column {
+//                    Greeting("Waqqir")
+//                    Greeting("Waqqir")
+//                }
+//            }
         }
     }
 }
