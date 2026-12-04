@@ -66,7 +66,7 @@ dependencies {
 
 
     // TODO: [Session 3] Tambahkan DataStore Preferences untuk simpan setelan tema di bawah sini:
-
+    implementation(libs.androidx.datastore.preferences)
 
 
     // TODO: [Session 5] Tambahkan Networking (OkHttp) & Image Loading (Coil) di bawah sini:
