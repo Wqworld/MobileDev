@@ -95,9 +95,6 @@ object ContributorRepository {
             } finally {
                 connection.disconnect()
             }
-
-
-            emptyList()
         }
 
     private fun resolveApiUrl(target: String): String {

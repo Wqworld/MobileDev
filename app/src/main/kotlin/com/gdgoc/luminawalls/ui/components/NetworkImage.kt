@@ -14,15 +14,44 @@ import kotlinx.coroutines.withContext
 import androidx.compose.ui.platform.LocalContext
 import coil.compose.SubcomposeAsyncImage
 import coil.request.ImageRequest
+import android.graphics.drawable.BitmapDrawable
+import coil.ImageLoader
+import coil.request.SuccessResult
+import com.gdgoc.luminawalls.data.repository.WallpaperRepository
 
 /**
  * Image loader helper.
  * Di Sesi 5: Aktifkan pemuatan gambar Coil setelah menambahkan dependensi coil-compose di build.gradle.kts.
  */
 object ImageCacheManager {
+    private var customLoader: ImageLoader? = null
+
+    fun getImageLoader(context: Context): ImageLoader {
+        return customLoader ?: synchronized(this) {
+            customLoader ?: ImageLoader.Builder(context.applicationContext)
+                .okHttpClient(WallpaperRepository.httpClient)
+                .crossfade(true)
+                .build().also { customLoader = it }
+        }
+    }
     suspend fun loadImage(context: Context, url: String): Bitmap? = withContext(Dispatchers.IO) {
         // TODO: [Session 5] Aktifkan pemuatan Bitmap menggunakan Coil di bawah sini:
-        null
+        if (url.isBlank()) return@withContext null
+        return@withContext try {
+            val loader = getImageLoader(context)
+            val request = ImageRequest.Builder(context)
+                .data(url)
+                .allowHardware(false)
+                .build()
+            val result = loader.execute(request)
+            if (result is SuccessResult) {
+                (result.drawable as? BitmapDrawable)?.bitmap
+            } else {
+                null
+            }
+        } catch (_: Exception) {
+            null
+        }
     }
 }
 
@@ -38,12 +67,14 @@ fun NetworkImage(
 ) {
     // TODO: [Session 5] Pasang Coil SubcomposeAsyncImage setelah menambahkan dependensi coil-compose di bawah sini:
     val context = LocalContext.current
+    val imageLoader = ImageCacheManager.getImageLoader(context)
 
     SubcomposeAsyncImage(
         model = ImageRequest.Builder(context)
             .data(url)
             .crossfade(300)
             .build(),
+        imageLoader = imageLoader,
         contentDescription = contentDescription,
         contentScale = contentScale,
         loading = {
@@ -61,12 +92,5 @@ fun NetworkImage(
             )
         },
         modifier = modifier,
-    )
-
-
-    Box(
-        modifier = modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.surfaceContainerHigh),
     )
 }
